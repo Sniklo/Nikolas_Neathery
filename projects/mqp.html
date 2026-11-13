@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autonomous CNC alarm resolution — Nikolas Neathery</title>
+<meta name="description" content="A Universal Robot that clears alarms on a HAAS CNC during lights-out operation, while logging every run to the cloud. My WPI capstone, sponsored by Flexxbotics.">
+<meta property="og:title" content="Autonomous CNC alarm resolution — Nikolas Neathery">
+<meta property="og:description" content="A Universal Robot that clears alarms on a HAAS CNC during lights-out operation, while logging every run to the cloud. My WPI capstone, sponsored by Flexxbotics.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../images/mqp-cell.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315171c'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='%23e8590c' text-anchor='middle'%3ENN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Nikolas Neathery<span>.</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+      <a class="btn" href="../files/Nikolas_Neathery_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="crumb"><a href="../index.html#work">← All work</a></div>
+    <div class="p-head">
+      <div class="eyebrow">WPI MQP · Flexxbotics</div>
+      <h1>Autonomous CNC alarm resolution</h1>
+      <p class="sub">A Universal Robot that clears alarms on a HAAS CNC during lights-out operation, while logging every run to the cloud. My WPI capstone, sponsored by Flexxbotics.</p>
+    </div>
+    <dl class="meta"><div><dt>Context</dt><dd>Major Qualifying Project (capstone), WPI</dd></div><div><dt>Sponsor</dt><dd>Flexxbotics</dd></div><div><dt>Team</dt><dd>Three WPI students</dd></div><div><dt>Stack</dt><dd>UR ROS Driver, MoveIt, Flexxhub</dd></div></dl>
+    <figure class="p-media"><div class="frame"><img src="../images/mqp-cell.webp" alt="The robotic workcell: a Universal Robot arm next to a HAAS CNC machine"></div><figcaption><b>FIG. 01</b> — The workcell: UR arm, HAAS CNC, and a Flexxbotics edge device.</figcaption></figure>
+    <div class="p-body">
+      <nav class="toc" aria-label="On this page"><a href="#overview">Overview</a><a href="#how">How it works</a></nav>
+      <article class="prose">
+<h2 id="overview">Overview</h2>
+<p>Every WPI student completes a Major Qualifying Project, a year-long project in their major. Two other students and I worked with Flexxbotics to integrate a Universal Robot more tightly with a HAAS CNC machine. The goal was to <strong>resolve machine alarms autonomously during lights-out operation</strong>, so one alarm doesn't stop a night's production.</p>
+<p>This project led directly to my career. I joined Flexxbotics as a contractor right after graduating, and I'm now their Lead Robotics Interface Engineer.</p>
+
+<h2 id="how">How it works</h2>
+<ul>
+  <li>A Flexxbotics edge device talks to the robot through ROS and the Universal Robots ROS driver.</li>
+  <li>When the CNC raises an alarm, a second ROS device takes over and drives the robot with <strong>MoveIt</strong> to resolve it.</li>
+  <li>Throughout machining and alarm recovery, the Flexx device monitors runtime data from both machines and combines it into a <strong>run record</strong>, which is reported to the cloud through Flexxhub for analysis.</li>
+</ul>
+<ul class="stack-list"><li>ROS</li><li>MoveIt</li><li>UR ROS Driver</li><li>HAAS CNC</li><li>Flexxhub</li></ul>
+</article>
+    </div>
+    <div class="next"><a href="soft-robot.html"><div><span class="mono">Next project</span><b>Mobile soft robot</b></div><span class="arrow">→</span></a></div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap mono">
+    <span>© 2026 Nikolas Neathery</span>
+    <span><a href="mailto:nikoneathery@gmail.com">Email</a> · <a href="tel:+16037157744">(603) 715-7744</a> · <a href="https://www.linkedin.com/in/niko-neathery-05b40a1b7/" target="_blank" rel="noopener">LinkedIn</a></span>
+  </div>
+</footer>
+</body>
+</html>

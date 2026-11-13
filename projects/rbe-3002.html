@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROS navigation, SLAM &amp; A* — Nikolas Neathery</title>
+<meta name="description" content="A TurtleBot that explores and maps an unknown maze, relocalizes after being picked up and moved, and plans paths with A*. Developed in simulation first, then run on real hardware.">
+<meta property="og:title" content="ROS navigation, SLAM &amp; A* — Nikolas Neathery">
+<meta property="og:description" content="A TurtleBot that explores and maps an unknown maze, relocalizes after being picked up and moved, and plans paths with A*. Developed in simulation first, then run on real hardware.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../images/rbe3002-demo-poster.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315171c'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='%23e8590c' text-anchor='middle'%3ENN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Nikolas Neathery<span>.</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+      <a class="btn" href="../files/Nikolas_Neathery_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="crumb"><a href="../index.html#work">← All work</a></div>
+    <div class="p-head">
+      <div class="eyebrow">RBE 3002 · WPI</div>
+      <h1>ROS navigation, SLAM & A*</h1>
+      <p class="sub">A TurtleBot that explores and maps an unknown maze, relocalizes after being picked up and moved, and plans paths with A*. Developed in simulation first, then run on real hardware.</p>
+    </div>
+    <dl class="meta"><div><dt>Context</dt><dd>RBE 3002, Unified Robotics IV, WPI</dd></div><div><dt>Type</dt><dd>Team course project</dd></div><div><dt>Robot</dt><dd>TurtleBot with LiDAR</dd></div><div><dt>Stack</dt><dd>ROS, Python</dd></div></dl>
+    <figure class="p-media"><div class="frame"><video controls playsinline preload="metadata" poster="../images/rbe3002-demo-poster.webp"><source src="../videos/rbe3002-demo.mp4" type="video/mp4"></video></div><figcaption><b>FIG. 01</b> — Full run: exploration, mapping, relocalization, and navigation.</figcaption></figure>
+    <div class="p-body">
+      <nav class="toc" aria-label="On this page"><a href="#overview">Overview</a><a href="#how">How it works</a><a href="#sim2real">Simulation vs. real hardware</a><a href="#outcome">Outcome</a></nav>
+      <article class="prose">
+<h2 id="overview">Overview</h2>
+<p>RBE 3002 was my introduction to ROS-based mobile robot autonomy. The task: autonomously explore and map an unknown maze, relocalize within that map from a random pose, and plan a collision-free path to a goal using A*.</p>
+<p>We built everything in simulation first and then moved it to a physical TurtleBot with LiDAR. That move taught the project's biggest lesson: <strong>going from simulation to a real robot is rarely seamless.</strong></p>
+
+<h2 id="how">How it works</h2>
+<h3>Frontier exploration</h3>
+<p>Frontiers are the boundaries between known free space and unknown space. The robot repeatedly picks the most informative frontier, drives to it, updates the occupancy grid from LiDAR, and repeats until there are no frontiers left to explore.</p>
+<h3>Localization</h3>
+<p>Once the map exists, the robot is placed at a random pose and has to relocalize by matching LiDAR scans against the occupancy grid.</p>
+<h3>Path planning with A*</h3>
+<p>The occupancy grid becomes a graph, with walls inflated to keep a safety margin. A* finds the route, and ROS navigation controls execute it.</p>
+
+<h2 id="sim2real">Simulation vs. real hardware</h2>
+<ul>
+  <li><strong>Sensor noise:</strong> real LiDAR scans were much messier than simulated ones and needed tuning.</li>
+  <li><strong>Odometry drift:</strong> wheel slip and small errors added up over long trajectories.</li>
+  <li><strong>Timing and latency:</strong> ROS node update rates mattered far more on real hardware.</li>
+  <li><strong>Map consistency:</strong> small transform offsets were enough to distort or misalign the map.</li>
+</ul>
+
+<h2 id="outcome">Outcome</h2>
+<p>The final system mapped an unknown maze, relocalized from a random start, and navigated to target positions with A*. More importantly, it gave me hands-on experience with ROS autonomy and with what actually breaks on real hardware.</p>
+</article>
+    </div>
+    <div class="next"><a href="rbe-3001.html"><div><span class="mono">Next project</span><b>Vision-based 3-DOF robotic arm</b></div><span class="arrow">→</span></a></div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap mono">
+    <span>© 2026 Nikolas Neathery</span>
+    <span><a href="mailto:nikoneathery@gmail.com">Email</a> · <a href="tel:+16037157744">(603) 715-7744</a> · <a href="https://www.linkedin.com/in/niko-neathery-05b40a1b7/" target="_blank" rel="noopener">LinkedIn</a></span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vision-based 3-DOF robotic arm — Nikolas Neathery</title>
+<meta name="description" content="A 3-DOF arm that finds colored balls with a camera, then picks and sorts them on its own. We derived the kinematics from scratch, all in MATLAB.">
+<meta property="og:title" content="Vision-based 3-DOF robotic arm — Nikolas Neathery">
+<meta property="og:description" content="A 3-DOF arm that finds colored balls with a camera, then picks and sorts them on its own. We derived the kinematics from scratch, all in MATLAB.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../images/rbe3001-arm.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315171c'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='%23e8590c' text-anchor='middle'%3ENN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Nikolas Neathery<span>.</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+      <a class="btn" href="../files/Nikolas_Neathery_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="crumb"><a href="../index.html#work">← All work</a></div>
+    <div class="p-head">
+      <div class="eyebrow">RBE 3001 · WPI</div>
+      <h1>Vision-based 3-DOF robotic arm</h1>
+      <p class="sub">A 3-DOF arm that finds colored balls with a camera, then picks and sorts them on its own. We derived the kinematics from scratch, all in MATLAB.</p>
+    </div>
+    <dl class="meta"><div><dt>Context</dt><dd>RBE 3001, Unified Robotics III, WPI</dd></div><div><dt>Type</dt><dd>Team course project</dd></div><div><dt>Robot</dt><dd>3-DOF arm + overhead camera</dd></div><div><dt>Stack</dt><dd>MATLAB</dd></div></dl>
+    <figure class="p-media"><div class="frame"><video class="portrait" controls playsinline preload="metadata" poster="../images/rbe3001-demo-poster.webp"><source src="../videos/rbe3001-demo.mp4" type="video/mp4"></video></div><figcaption><b>FIG. 01</b> — Autonomous detect, pick, and sort.</figcaption></figure>
+    <div class="p-body">
+      <nav class="toc" aria-label="On this page"><a href="#overview">Overview</a><a href="#kinematics">Kinematics</a><a href="#vision">Vision</a><a href="#motion">Motion planning</a></nav>
+      <article class="prose">
+<h2 id="overview">Overview</h2>
+<p>RBE 3001 applies kinematics, motion planning, and control theory to real hardware. For the final project, our team built a vision-guided 3-DOF arm that <strong>detects, picks, and sorts colored balls with no manual input after startup</strong>. Everything ran in MATLAB, which was a challenge in itself. It's still my favorite course from WPI because the theory carried over to the lab so well.</p>
+
+<h2 id="kinematics">Kinematics</h2>
+<h3>Forward kinematics</h3>
+<p>We derived the homogeneous transformation matrices with the Denavit–Hartenberg convention to map joint angles to end-effector pose, then checked the full chain experimentally.</p>
+<h3>Inverse kinematics</h3>
+<p>We derived closed-form inverse kinematics that compute joint angles from a target position while respecting workspace limits and avoiding singular configurations.</p>
+
+<h2 id="vision">Vision</h2>
+<p>An overhead camera images the workspace. The MATLAB pipeline:</p>
+<ul>
+  <li>converts RGB to HSV,</li>
+  <li>applies threshold-based color segmentation,</li>
+  <li>extracts each object's centroid,</li>
+  <li>and transforms image coordinates into the robot's frame.</li>
+</ul>
+
+<h2 id="motion">Motion planning</h2>
+<p>Each detected position goes to the IK solver. Joint-space trajectories using time-parameterized polynomial interpolation then take the arm through approach, grasp, lift, transport, and release.</p>
+
+<div class="two-col">
+  <div><h3>Robotics &amp; controls</h3><ul><li>FK/IK derivation</li><li>Homogeneous transforms</li><li>Workspace analysis</li><li>Trajectory generation</li></ul></div>
+  <div><h3>Vision &amp; software</h3><ul><li>Color segmentation</li><li>Camera-to-robot transforms</li><li>Real-time control</li><li>System integration &amp; debugging</li></ul></div>
+</div>
+</article>
+    </div>
+    <div class="next"><a href="rbe-450x.html"><div><span class="mono">Next project</span><b>Vision-based grasp planning</b></div><span class="arrow">→</span></a></div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap mono">
+    <span>© 2026 Nikolas Neathery</span>
+    <span><a href="mailto:nikoneathery@gmail.com">Email</a> · <a href="tel:+16037157744">(603) 715-7744</a> · <a href="https://www.linkedin.com/in/niko-neathery-05b40a1b7/" target="_blank" rel="noopener">LinkedIn</a></span>
+  </div>
+</footer>
+</body>
+</html>

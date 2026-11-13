@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making WALL-E — Nikolas Neathery</title>
+<meta name="description" content="An outdoor robot that finds litter with an on-board neural network, drives to it, and sweeps it up. Designed and built from scratch for my master&#x27;s thesis.">
+<meta property="og:title" content="Making WALL-E — Nikolas Neathery">
+<meta property="og:description" content="An outdoor robot that finds litter with an on-board neural network, drives to it, and sweeps it up. Designed and built from scratch for my master&#x27;s thesis.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../images/wall-e-robot.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315171c'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='%23e8590c' text-anchor='middle'%3ENN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Nikolas Neathery<span>.</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+      <a class="btn" href="../files/Nikolas_Neathery_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="crumb"><a href="../index.html#work">← All work</a></div>
+    <div class="p-head">
+      <div class="eyebrow">Master's thesis · SDU · 2025</div>
+      <h1>Making WALL-E</h1>
+      <p class="sub">An outdoor robot that finds litter with an on-board neural network, drives to it, and sweeps it up. Designed and built from scratch for my master's thesis.</p>
+    </div>
+    <dl class="meta"><div><dt>Context</dt><dd>Master's thesis, University of Southern Denmark</dd></div><div><dt>Year</dt><dd>2025</dd></div><div><dt>Team</dt><dd>Two-person team (with Isabella Mia Lin Nielsen)</dd></div><div><dt>Focus</dt><dd>Mechanical, electrical, perception, autonomy</dd></div></dl>
+    <figure class="p-media"><div class="frame"><img src="../images/wall-e-robot.webp" alt="The finished WALL-E robot on pavement, with its brush collector at the front"></div><figcaption><b>FIG. 01</b> — The finished robot. Counter-rotating brushes up front feed litter into the hopper.</figcaption></figure>
+    <div class="p-body">
+      <nav class="toc" aria-label="On this page"><a href="#overview">Overview</a><a href="#mechanical">Mechanical design</a><a href="#electronics">Electronics</a><a href="#perception">Perception</a><a href="#autonomy">Software & autonomy</a><a href="#report">Full thesis</a></nav>
+      <article class="prose">
+<h2 id="overview">Overview</h2>
+<p>Picking up litter in parks and on sidewalks is still almost entirely manual. WALL-E is a proof of concept for automating it: a four-wheel outdoor robot that combines real-time perception, terrain-capable mobility, and an active collection mechanism, all on a modular ROS 2 architecture.</p>
+<p>It handles asphalt, pavement, grass, and inclines up to 20°, and collected litter on 98.4% of attempts across 15 different trash types.</p>
+<div class="kpis">
+  <div class="kpi"><b>98.4%</b><span>collection success, 15 litter types</span></div>
+  <div class="kpi"><b>93.7%</b><span>detection mAP@0.5</span></div>
+  <div class="kpi"><b>~3.3 ms</b><span>total inference time on the edge</span></div>
+  <div class="kpi"><b>20°</b><span>max incline traversed</span></div>
+</div>
+
+<h2 id="mechanical">Mechanical design</h2>
+<ul>
+  <li>Four-wheel drivetrain built from sheet metal and extrusion to handle uneven outdoor terrain.</li>
+  <li>Dual counter-rotating brush collector on an adaptive arm, so it can follow the ground's contour.</li>
+  <li>Gas-spring counterbalancing for passive load support and resilience to vibration.</li>
+</ul>
+<div class="gallery">
+  <figure><img class="contain" src="../images/wall-e-diagram.webp" alt="CAD model of WALL-E with arms, collector, gearbox and drivetrain labeled" loading="lazy"><figcaption>Subsystem layout</figcaption></figure>
+  <figure><img class="contain" src="../images/wall-e-dump-pose.webp" alt="CAD model of WALL-E with the collector arm raised to dump" loading="lazy"><figcaption>Dump pose</figcaption></figure>
+  <figure><img src="../images/wall-e-drivetrain.webp" alt="The bare drivetrain chassis with motors and wiring" loading="lazy"><figcaption>Drivetrain build</figcaption></figure>
+  <figure><img src="../images/wall-e-motor-mount.webp" alt="A bent sheet-metal motor mount" loading="lazy"><figcaption>Sheet-metal motor mount</figcaption></figure>
+</div>
+
+<h2 id="electronics">Electronics</h2>
+<ul>
+  <li>Custom 12 V power distribution with voltage regulation and fuse protection.</li>
+  <li>CIM and 775pro motors on CAN-based motor controllers.</li>
+  <li>Sensors: Ouster 3D LiDAR, IMU, wheel encoders, and an OAK-D Lite AI camera.</li>
+  <li>Two Raspberry Pis, splitting control and perception.</li>
+</ul>
+
+<h2 id="perception">Perception</h2>
+<ul>
+  <li>Fine-tuned a YOLOv11n model for real-time litter detection: <strong>93.7% mAP@0.5</strong>, <strong>F1 0.88</strong>.</li>
+  <li>Two-stage domain adaptation pipeline to hold up on real-world imagery, not just the training set.</li>
+  <li>About 3.3 ms total inference time, fast enough for real-time use on the robot.</li>
+</ul>
+
+<h2 id="autonomy">Software &amp; autonomy</h2>
+<ul>
+  <li>Modular ROS 2 architecture end to end.</li>
+  <li>SLAM Toolbox with the 3D LiDAR for mapping and localization.</li>
+  <li>Simulated and validated in Gazebo with Nav2 before running on hardware.</li>
+  <li>Manual override through TwistMux and an Xbox controller.</li>
+</ul>
+<ul class="stack-list">
+  <li>ROS 2</li><li>Nav2</li><li>SLAM Toolbox</li><li>YOLOv11</li><li>Python</li><li>C++</li><li>CAN bus</li><li>Raspberry Pi</li><li>Ouster LiDAR</li><li>OAK-D</li><li>Gazebo</li><li>Fusion 360</li><li>CNC</li>
+</ul>
+
+<h2 id="report">Full thesis</h2>
+<p>System architecture, mechanical design, the perception pipeline, the autonomy stack, and the full evaluation are all in the thesis.</p>
+<div class="download"><p><b>Making WALL-E: An autonomous litter collector</b>Master's thesis · PDF · 11 MB</p><a class="btn primary" href="../files/wall-e-thesis.pdf" target="_blank" rel="noopener">Open PDF ↗</a></div></article>
+    </div>
+    <div class="next"><a href="mqp.html"><div><span class="mono">Next project</span><b>Autonomous CNC alarm resolution</b></div><span class="arrow">→</span></a></div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap mono">
+    <span>© 2026 Nikolas Neathery</span>
+    <span><a href="mailto:nikoneathery@gmail.com">Email</a> · <a href="tel:+16037157744">(603) 715-7744</a> · <a href="https://www.linkedin.com/in/niko-neathery-05b40a1b7/" target="_blank" rel="noopener">LinkedIn</a></span>
+  </div>
+</footer>
+</body>
+</html>

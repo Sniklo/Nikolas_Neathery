@@ -1,167 +1,171 @@
-<!DOCTYPE HTML>
-<!--
-	Forty by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Forty by HTML5 UP</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nikolas Neathery — Robotics Engineer</title>
+<meta name="description" content="Nikolas Neathery — Lead Robotics Interface Engineer at Flexxbotics. Industrial automation, robotic workcell integration, ROS 2, and the occasional litter-collecting robot.">
+<meta property="og:title" content="Nikolas Neathery — Robotics Engineer">
+<meta property="og:description" content="Nikolas Neathery — Lead Robotics Interface Engineer at Flexxbotics. Industrial automation, robotic workcell integration, ROS 2, and the occasional litter-collecting robot.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/wall-e-robot.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315171c'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='%23e8590c' text-anchor='middle'%3ENN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Nikolas Neathery<span>.</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="btn" href="files/Nikolas_Neathery_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    </nav>
+  </div>
+</header>
 
-		<!-- Wrapper -->
-			<div id="wrapper">
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Lead Robotics Interface Engineer · Flexxbotics</div>
+      <h1>Nikolas Neathery<br><em>builds robots that work on real factory floors.</em></h1>
+      <p class="lede">I'm a robotics engineer in Boston focused on <strong>industrial automation and robot integration</strong>. I write the drivers that connect robots, CNCs, and PLCs into working manufacturing cells, and I design and build robots from scratch in my spare time.</p>
+      <div class="cta">
+        <a class="btn primary" href="#work">See my work</a>
+        <a class="btn" href="files/Nikolas_Neathery_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+        <a class="btn" href="https://www.linkedin.com/in/niko-neathery-05b40a1b7/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <div class="frame"><img src="images/wall-e-robot.webp" alt="WALL-E, an autonomous litter-collecting robot, on pavement"></div>
+      <figcaption><b>FIG. 01</b> — WALL-E, my master's thesis robot. <a href="projects/wall-e.html">Read more →</a></figcaption>
+    </figure>
+  </div>
+</section>
 
-				<!-- Header -->
-					<header id="header" class="alt">
-						<a href="index.html" class="logo"><strong>Project Portfolio</strong> <span>by Nikolas Neathery</span></a>
-						<nav>
-							<a href="#menu">Menu</a>
-						</nav>
-					</header>
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b>5+ yrs</b><span>in industrial robotics</span></div>
+    <div class="stat"><b>MS + BS</b><span>Robotics · SDU &amp; WPI</span></div>
+    <div class="stat"><b>98.4%</b><span>WALL-E pickup success</span></div>
+    <div class="stat"><b>FRC 319</b><span>Lead design mentor</span></div>
+  </div>
+</div>
 
-				<!-- Menu -->
-					<nav id="menu">
-						<ul class="links">
-							<li><a href="index.html">Home</a></li>
-							<li><a href="Who_I_am.html">Who I am</a></li>
-							<li><a href="Projects.html">Projects</a></li>
-							<li><a href="Hobbies.html">Hobbies</a></li>
-						</ul>
-						<!-- <ul class="actions stacked">
-							<li><a href="#" class="button primary fit">Get Started</a></li>
-							<li><a href="#" class="button fit">Log In</a></li>
-						</ul> -->
-					</nav>
+<section class="block" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <div><div class="label"><i>01</i> / Selected work</div><h2>Projects</h2></div>
+      <p>Thesis, capstone, coursework, and side projects across mechanical design, embedded systems, perception, and autonomy.</p>
+    </div>
+    <div class="grid">
+<a class="card feature" href="projects/wall-e.html">
+  <div class="thumb"><img src="images/wall-e-robot.webp" alt="" loading="lazy"></div>
+  <div class="body"><div class="kicker">Master's thesis · SDU · 2025</div><h3>Making WALL-E: autonomous litter collector</h3><p>A ROS 2 robot that detects litter with YOLOv11, drives to it over grass and pavement, and sweeps it up with counter-rotating brushes.</p><ul class="tags"><li>ROS 2</li><li>Nav2</li><li>YOLOv11</li><li>CAN</li><li>Mechanical design</li></ul></div>
+</a>
+<a class="card" href="projects/mqp.html">
+  <div class="thumb"><img src="images/mqp-cell.webp" alt="" loading="lazy"></div>
+  <div class="body"><div class="kicker">WPI MQP · Flexxbotics</div><h3>Autonomous CNC alarm resolution</h3><p>A UR arm clears alarms on a HAAS CNC during lights-out runs, with ROS and MoveIt for motion and run records sent to the cloud.</p><ul class="tags"><li>ROS</li><li>MoveIt</li><li>Universal Robots</li><li>CNC</li></ul></div>
+</a>
+<a class="card" href="projects/soft-robot.html">
+  <div class="thumb"><img src="images/soft-robot.webp" alt="" loading="lazy"></div>
+  <div class="body"><div class="kicker">Soft Robotics course · SDU</div><h3>Pneumatic crawling soft robot</h3><p>A Harvard soft crawler rebuilt with modular silicone molds instead of multi-material printing, and optimized to 5× its original speed.</p><ul class="tags"><li>Soft robotics</li><li>Mold design</li><li>Arduino</li><li>Pneumatics</li></ul></div>
+</a>
+<a class="card" href="projects/workout-machine.html">
+  <div class="thumb"><img class="contain" src="images/workout-machine-cad.webp" alt="" loading="lazy"></div>
+  <div class="body"><div class="kicker">Mechanical design course · SDU · 2024</div><h3>Pneumatic workout machine</h3><p>A cable machine with a pneumatic piston for resistance, laser-cut sheet-metal frame, and an Arduino + PyQt dashboard showing reps and power.</p><ul class="tags"><li>Sheet metal</li><li>Onshape</li><li>Arduino</li><li>PyQt</li></ul></div>
+</a>
+<a class="card" href="projects/rbe-3002.html">
+  <div class="thumb"><img src="images/rbe3002-demo-poster.webp" alt="" loading="lazy"></div>
+  <div class="body"><div class="kicker">RBE 3002 · WPI</div><h3>Maze mapping with SLAM & A*</h3><p>Frontier exploration, LiDAR SLAM, and A* on a TurtleBot, plus the practical lessons of moving from simulation to real hardware.</p><ul class="tags"><li>ROS</li><li>SLAM</li><li>A*</li><li>LiDAR</li></ul></div>
+</a>
+<a class="card" href="projects/rbe-3001.html">
+  <div class="thumb"><img src="images/rbe3001-arm.webp" alt="" loading="lazy"></div>
+  <div class="body"><div class="kicker">RBE 3001 · WPI</div><h3>Vision-guided ball-sorting arm</h3><p>Forward and inverse kinematics derived by hand, HSV color segmentation, and joint-space trajectories for fully autonomous pick-and-sort.</p><ul class="tags"><li>Kinematics</li><li>MATLAB</li><li>Computer vision</li></ul></div>
+</a>
+<a class="card" href="projects/rbe-450x.html">
+  <div class="thumb"><img src="images/rbe450x-grasp.webp" alt="" loading="lazy"></div>
+  <div class="body"><div class="kicker">RBE 450X · WPI</div><h3>Grasp planning from point clouds</h3><p>A ROS 2 pipeline that turns an RGB-D point cloud into an optimal two-finger grasp, scoring candidates by distance to the object's center of mass.</p><ul class="tags"><li>ROS 2</li><li>Point clouds</li><li>Grasping</li></ul></div>
+</a>
+<a class="card" href="projects/turret.html">
+  <div class="thumb"><img class="contain" src="images/turret.webp" alt="" loading="lazy"></div>
+  <div class="body"><div class="kicker">Personal project</div><h3>Vision-tracking turret</h3><p>An OpenMV camera finds the target and reports it over I²C to an Arduino, which drives both axes with encoder and current-sense limits.</p><ul class="tags"><li>Arduino</li><li>OpenMV</li><li>I²C</li><li>3D printing</li></ul></div>
+</a>
+    </div>
+  </div>
+</section>
 
-				<!-- Banner -->
-					<section id="banner" class="major">
-						<div class="inner">
-							<header class="major">
-								<h1>Hi, my name is Nikolas Neathery</h1>
-							</header>
-							<div class="content">
-								<p>An in depth overview of my career as a Roboticist<br />
-								and some of the projects ive completed so far.</p>
-								<ul class="actions">
-									<li><a href="#one" class="button next scrolly">Get Started</a></li>
-								</ul>
-							</div>
-						</div>
-					</section>
+<section class="block" id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <div><div class="label"><i>02</i> / Experience</div><h2>Where I've worked</h2></div>
+      <p>Most of my career has been at the point where robots meet machine tools, across Flexxbotics and Universal Robots.</p>
+    </div>
+    <div class="timeline">
+<div class="job current"><div class="when">Mar 2026 — Present</div><div>
+  <h3>Lead Robotics Interface Engineer</h3><div class="org"><b>Flexxbotics</b> · Boston, MA</div><ul><li>Lead robotics interfacing across automated manufacturing deployments, setting technical direction for robot integrations.</li><li>Lead development of Python drivers that connect CNC machines, PLCs, safety systems, and industrial equipment in robotic workcells.</li><li>Mentor the engineers developing device drivers.</li></ul></div></div>
+<div class="job"><div class="when">Apr 2025 — Mar 2026</div><div>
+  <h3>Robotics Interface Engineer II</h3><div class="org"><b>Flexxbotics</b> · Boston, MA</div><ul><li>Led robotics automation projects from system design through on-site implementation.</li><li>Developed Python device drivers in the FlexxCore platform for CNCs, PLCs, safety systems, and industrial equipment.</li></ul></div></div>
+<div class="job"><div class="when">Jan 2024 — Apr 2025</div><div>
+  <h3>Research Assistant</h3><div class="org"><b>SDU i4.0 Lab</b> · Odense, Denmark</div><ul><li>Built a ROS 2 interface for a MiR mobile robot in NVIDIA Isaac Sim, creating a digital twin for automated workcell development.</li></ul></div></div>
+<div class="job"><div class="when">Sep 2023 — Apr 2025</div><div>
+  <h3>R&amp;D Intern</h3><div class="org"><b>Universal Robots</b> · Odense, Denmark</div><ul><li>Built Python tooling to compare robot controller versions on cycle time and torque metrics.</li><li>Managed a student team integrating a UR robot with a laser engraver through a custom interface.</li></ul></div></div>
+<div class="job"><div class="when">Jun 2023 — Sep 2023</div><div>
+  <h3>Application Engineer (Contract)</h3><div class="org"><b>Flexxbotics</b> · Boston, MA</div><ul><li>Developed URCaps that let Universal Robots arms communicate with CNC machines over serial and FTP.</li><li>Designed fixtures and automation tooling in Onshape for robotic machine tending.</li></ul></div></div>
+<div class="job"><div class="when">Feb 2021 — Sep 2023</div><div>
+  <h3>Implementation Engineer Intern, UR+</h3><div class="org"><b>Universal Robots</b> · Boston, MA</div><ul><li>Tested partner products for the UR+ ecosystem and gave integration feedback.</li><li>Built Power BI dashboards aggregating test data for product and partner evaluation.</li></ul></div></div>
+    </div>
+    <div class="edu">
+      <div><span class="mono muted">2023 — 2025</span><b>MS, Advanced Robotics Technologies</b><span class="muted">University of Southern Denmark</span></div>
+      <div><span class="mono muted">2019 — 2023</span><b>BS, Robotics Engineering</b><span class="muted">Worcester Polytechnic Institute</span></div>
+    </div>
+  </div>
+</section>
 
-				<!-- Main -->
-					<div id="main">
+<section class="block" id="skills">
+  <div class="wrap">
+    <div class="section-head"><div><div class="label"><i>03</i> / Toolbox</div><h2>Skills</h2></div>
+      <p>I think of skills as a toolbox. Every project is a chance to sharpen what's in it and add something new.</p></div>
+    <div class="skills"><div><h3>Robotics</h3><ul><li>ROS / ROS 2, MoveIt, Nav2</li><li>Robot integration (UR, MiR)</li><li>Robot dynamics &amp; control</li><li>Computer vision: detection, segmentation, VSLAM</li><li>Isaac Sim, Gazebo</li></ul></div><div><h3>Software</h3><ul><li>Python</li><li>C / C++</li><li>MATLAB</li><li>Java</li><li>SQL</li><li>Git, Docker, Jira</li></ul></div><div><h3>Automation</h3><ul><li>Device drivers for CNCs &amp; PLCs</li><li>Ladder logic</li><li>Safety system integration</li><li>Serial, FTP, CAN</li><li>Workcell design</li></ul></div><div><h3>Mechanical</h3><ul><li>CAD: Onshape, Fusion 360, SolidWorks</li><li>CAM: Fusion, Esprit</li><li>CNC machining (HAAS) &amp; manual machining</li><li>Sheet metal design</li><li>3D printing &amp; fabrication</li></ul></div></div>
+  </div>
+</section>
 
-						<!-- One -->
-							<section id="one" class="tiles">
-								<article>
-									<span class="image">
-										<img src="images/Nikolas_Neathery.jpeg" alt="" />
-									</span>
-									<header class="major">
-										<h3><a href="Who_I_am.html" class="link">Who I am</a></h3>
-										<p>A brief overview of me</p>
-									</header>
-								</article>
-								<article>
-									<span class="image">
-										<img src="images/universal-robot.jpg" alt="" />
-									</span>
-									<header class="major">
-										<h3><a href="Projects.html" class="link">projects</a></h3>
-										<p>Projects related to my major</p>
-									</header>
-								</article>
-								<article>
-									<span class="image">
-										<img src="images/pic03.jpg" alt="" />
-									</span>
-									<header class="major">
-										<h3><a href="Who_I_am.html" class="link">Contact</a></h3>
-										<p>How to reach me</p>
-									</header>
-								</article>
-								<article>
-									<span class="image">
-										<img src="images/pic04.jpg" alt="" />
-									</span>
-									<header class="major">
-										<h3><a href="Hobbies.html" class="link">Hobbies</a></h3>
-										<p>Other things you might want to know</p>
-									</header>
-								</article>
-								
-							</section>
+<section class="block" id="about">
+  <div class="wrap">
+    <div class="section-head"><div><div class="label"><i>04</i> / About</div><h2>Off the clock</h2></div></div>
+    <div class="about">
+      <figure><img src="images/frc-319.webp" alt="Niko working inside an FRC robot" loading="lazy"><figcaption>Working on Team 319's robot.</figcaption></figure>
+      <div class="copy">
+        <p>I've loved making things since middle school, from gifts for my parents to an FRC robot that became a district champion and a world finalist. FIRST Robotics is the reason I chose this career, and robotics stuck because it mixes everything I enjoy: mechanical design, electronics, and software, on something you can actually touch.</p>
+        <p>Today I give back as <strong>lead design mentor for FRC Team 319, Big Bad Bob</strong>, my old high school team. During the build season I teach students the engineering design process, prototyping, and CAD in Onshape. During competition season I coach the drive team and help with match strategy.</p>
+        <p>I've lived in Japan and Denmark, and I still make something by hand for my parents every Christmas. One year it was a <a href="projects/woodworking.html">segmented salad bowl</a>.</p>
+      </div>
+    </div>
+    <div class="hobbies"><figure class="hobby"><img src="images/hobby-ski-patrol.webp" alt="Skiing" loading="lazy"><figcaption><b>Skiing</b>Learned after moving to New England and became a ski patroller a year later. Worked night shifts through high school.</figcaption></figure><figure class="hobby"><img src="images/hobby-golf.webp" alt="Golf" loading="lazy"><figcaption><b>Golf</b>Picked it up senior year of college. Now mildly obsessed.</figcaption></figure><figure class="hobby"><img src="images/hobby-baseball.webp" alt="Cardinals baseball" loading="lazy"><figcaption><b>Cardinals baseball</b>A lifelong St. Louis fan who watches nearly all 162 games.</figcaption></figure><figure class="hobby"><img src="images/hobby-fantasy-football.webp" alt="Fantasy football" loading="lazy"><figcaption><b>Fantasy football</b>Same league with friends from home every year. Still chasing the first title.</figcaption></figure></div>
+  </div>
+</section>
 
-
-					</div>
-<!-- 
-				Contact
-					<section id="contact">
-						<div class="inner">
-							<section>
-								<form method="post" action="#">
-									<div class="fields">
-										<div class="field half">
-											<label for="name">Name</label>
-											<input type="text" name="name" id="name" />
-										</div>
-										<div class="field half">
-											<label for="email">Email</label>
-											<input type="text" name="email" id="email" />
-										</div>
-										<div class="field">
-											<label for="message">Message</label>
-											<textarea name="message" id="message" rows="6"></textarea>
-										</div>
-									</div>
-									<ul class="actions">
-										<li><input type="submit" value="Send Message" class="primary" /></li>
-										<li><input type="reset" value="Clear" /></li>
-									</ul>
-								</form>
-							</section>
-							<section class="split">
-								<section>
-									<div class="contact-method">
-										<span class="icon solid alt fa-envelope"></span>
-										<h3>Email</h3>
-										<a href="#">nneathery@wpi.edu</a>
-									</div>
-								</section>
-							</section>
-						</div>
-					</section> -->
-
-				<!-- Footer -->
-					<!-- <footer id="footer">
-						<div class="inner">
-							<ul class="icons">
-								<li><a href="#" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
-								<li><a href="#" class="icon brands alt fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
-							</ul>
-							<ul class="copyright">
-								<li>&copy; Untitled</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li>
-							</ul>
-						</div>
-					</footer> -->
-
-			<!-- </div> -->
-
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-
-	</body>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's build something that runs lights-out.</h2>
+    <p>I'm always happy to talk about robot integration, manufacturing automation, or mentoring. Email or call, whichever's easier.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:nikoneathery@gmail.com">nikoneathery@gmail.com</a>
+      <a class="btn" href="tel:+16037157744">(603) 715-7744</a>
+      <a class="btn" href="https://www.linkedin.com/in/niko-neathery-05b40a1b7/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap mono">
+    <span>© 2026 Nikolas Neathery</span>
+    <span><a href="mailto:nikoneathery@gmail.com">Email</a> · <a href="tel:+16037157744">(603) 715-7744</a> · <a href="https://www.linkedin.com/in/niko-neathery-05b40a1b7/" target="_blank" rel="noopener">LinkedIn</a></span>
+  </div>
+</footer>
+</body>
 </html>

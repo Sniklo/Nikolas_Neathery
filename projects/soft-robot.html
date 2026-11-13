@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile soft robot — Nikolas Neathery</title>
+<meta name="description" content="A pneumatic soft robot that crawls, based on a Harvard design. We replaced its multi-material 3D printing with modular silicone molding.">
+<meta property="og:title" content="Mobile soft robot — Nikolas Neathery">
+<meta property="og:description" content="A pneumatic soft robot that crawls, based on a Harvard design. We replaced its multi-material 3D printing with modular silicone molding.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../images/soft-robot.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315171c'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='%23e8590c' text-anchor='middle'%3ENN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Nikolas Neathery<span>.</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+      <a class="btn" href="../files/Nikolas_Neathery_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="crumb"><a href="../index.html#work">← All work</a></div>
+    <div class="p-head">
+      <div class="eyebrow">Soft Robotics course · SDU</div>
+      <h1>Mobile soft robot</h1>
+      <p class="sub">A pneumatic soft robot that crawls, based on a Harvard design. We replaced its multi-material 3D printing with modular silicone molding.</p>
+    </div>
+    <dl class="meta"><div><dt>Context</dt><dd>Soft Robotics course, University of Southern Denmark</dd></div><div><dt>Type</dt><dd>Course project</dd></div><div><dt>Top speed</dt><dd>10.6 mm/s on wood</dd></div><div><dt>Focus</dt><dd>Mechanical design, manufacturing</dd></div></dl>
+    <figure class="p-media"><div class="frame"><video controls playsinline preload="metadata" poster="../images/soft-robot-crawl-poster.webp"><source src="../videos/soft-robot-crawl.mp4" type="video/mp4"></video></div><figcaption><b>FIG. 01</b> — The robot crawling through its four-stage gait.</figcaption></figure>
+    <div class="p-body">
+      <nav class="toc" aria-label="On this page"><a href="#overview">Overview</a><a href="#molding">Mold design & manufacturing</a><a href="#locomotion">Locomotion</a><a href="#control">Control & results</a></nav>
+      <article class="prose">
+<h2 id="overview">Overview</h2>
+<p>We replicated a pneumatically actuated soft crawling robot originally developed at Harvard. The original is made with a multi-material, multi-nozzle 3D printing process. We replaced that with a <strong>modular, mold-based manufacturing approach</strong> that needs only an ordinary 3D printer and silicone.</p>
+
+<h2 id="molding">Mold design &amp; manufacturing</h2>
+<p>The robot is cast in several silicone molding stages. Hollow triangular prisms are cast in 3D-printed molds so their internal cavities stay airtight. A second mold stage adds a stiffer silicone layer to one face of each prism, which makes each prism bend in one direction.</p>
+<p>Each row is cast separately, so one manufacturing defect means re-casting one row instead of losing the whole robot.</p>
+<div class="gallery">
+  <figure><img class="contain" src="../images/soft-robot-prisms.webp" alt="CAD of a mold for a row of hollow triangular prisms" loading="lazy"><figcaption>Prism mold</figcaption></figure>
+  <figure><img class="contain" src="../images/soft-robot-stiff-layer.webp" alt="CAD of the second-stage mold that adds a stiff layer" loading="lazy"><figcaption>Stiff-layer mold</figcaption></figure>
+  <figure><img class="contain" src="../images/soft-robot-feet.webp" alt="CAD of the mold for the outer rows" loading="lazy"><figcaption>Outer-row mold</figcaption></figure>
+  <figure><img src="../images/soft-robot.webp" alt="The finished red silicone soft robot" loading="lazy"><figcaption>Finished robot</figcaption></figure>
+</div>
+
+<h2 id="locomotion">Locomotion</h2>
+<p>The prisms are arranged in inner rows (central modules) and outer rows (external modules). Applying vacuum collapses a prism's cavity so it bends toward its softer side. Releasing it lets the prism reinflate and spring back. Sequencing the two groups gives a four-stage crawl:</p>
+<ol class="stages">
+  <li><strong>Inners on, outers off:</strong> the inner rows contract, lifting the body and shifting it forward.</li>
+  <li><strong>Inners on, outers on:</strong> the outer rows contract, anchoring and stabilizing the robot.</li>
+  <li><strong>Inners off, outers on:</strong> the inner rows reinflate while the outers stay anchored, pushing the robot forward.</li>
+  <li><strong>Inners off, outers off:</strong> everything reinflates and the cycle resets.</li>
+</ol>
+
+<h2 id="control">Control &amp; results</h2>
+<p>An external vacuum generator handles contraction and Arduino-controlled pumps handle inflation, with the valves sequenced by a timed state machine. We tuned inflation and deflation timing, vacuum strength, silicone stiffness, and surface friction.</p>
+<div class="kpis">
+  <div class="kpi"><b>10.6 mm/s</b><span>on wood</span></div>
+  <div class="kpi"><b>7.24 mm/s</b><span>on foam</span></div>
+  <div class="kpi"><b>5×</b><span>speed-up from pneumatic optimization</span></div>
+</div>
+<p>The project showed that you don't need specialized multi-material printing to get working soft-robot locomotion. Molding plus careful pneumatic tuning was enough.</p>
+<div class="download"><p><b>Mobile Soft Robot technical report</b>Course report · PDF · 1 MB</p><a class="btn primary" href="../files/soft-robot-report.pdf" target="_blank" rel="noopener">Open PDF ↗</a></div></article>
+    </div>
+    <div class="next"><a href="workout-machine.html"><div><span class="mono">Next project</span><b>Dynamic workout machine</b></div><span class="arrow">→</span></a></div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap mono">
+    <span>© 2026 Nikolas Neathery</span>
+    <span><a href="mailto:nikoneathery@gmail.com">Email</a> · <a href="tel:+16037157744">(603) 715-7744</a> · <a href="https://www.linkedin.com/in/niko-neathery-05b40a1b7/" target="_blank" rel="noopener">LinkedIn</a></span>
+  </div>
+</footer>
+</body>
+</html>
