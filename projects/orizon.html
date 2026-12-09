@@ -36,7 +36,7 @@
       <p class="sub">I led the Flexxbotics deployment at Orizon Aerostructures, a maker of large aerospace structural components, and developed the initial monitoring logic for its MODIG machining cells.</p>
     </div>
     <dl class="meta"><div><dt>Context</dt><dd>Flexxbotics deployment at Orizon Aerostructures</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>My role</dt><dd>Deployment and development lead</dd></div><div><dt>Next</dt><dd>Expansion across the facility and to other Orizon sites in 2027</dd></div></dl>
-    <figure class="p-media"><div class="frame"><img src="../images/orizon-how.webp" alt="How the monitoring works in four steps: capture loads on 11 servo axes, tag each load profile with part, tool and operation, compare it against limits, and text an alert to the operator"></div><figcaption><b>FIG. 01</b> — How the monitoring works: capture, add context, compare, act. Illustrative values.</figcaption></figure>
+    <figure class="p-media"><div class="frame"><img src="../images/orizon-how-v2.webp" alt="How the monitoring works in four steps: capture loads on 11 servo axes, tag each load profile with part, tool and operation, check it against limits and compare it to a reference profile, and text an alert to the operator"></div><figcaption><b>FIG. 01</b> — How the monitoring works: capture, add context, compare, act. Illustrative values.</figcaption></figure>
     <div class="p-body">
       <nav class="toc" aria-label="On this page"><a href="#overview">Overview</a><a href="#monitoring">Monitoring logic</a><a href="#software">In the software</a><a href="#next">What's next</a><a href="#press">In the press</a></nav>
       <article class="prose">
@@ -49,7 +49,7 @@
 </div>
 
 <h2 id="monitoring">Monitoring logic</h2>
-<p>I developed the initial monitoring logic for the MODIG cells. It captures loads across all 11 servos for every tool that runs, on any of the 14 possible operations. Each load profile is tagged with the operation, tool and part it belongs to, so it can be tied back to a specific cut and a specific part.</p>
+<p>I developed the initial monitoring logic for the MODIG cells. It captures loads across all 11 servos for every tool that runs, on any of the 14 possible operations. Each load profile is tagged with the operation, tool and part it belongs to, so it can be tied back to a specific cut and a specific part. Each profile is then checked against set limits and compared with reference profiles, so a cut that drifts from normal is caught even before it crosses a limit.</p>
 <p>On top of that data, the system provides:</p>
 <ul>
   <li><strong>Optimization monitoring</strong> per tool and per operation.</li>
