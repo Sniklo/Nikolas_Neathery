@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six-machine lights-out CNC cell — Nikolas Neathery</title>
+<meta name="description" content="One FANUC robot on a rail keeps six Heidenhain CNC mills, a parts carousel and a wash station running without an operator. I built the interfaces, I/O and safety systems that make it work as one cell.">
+<meta property="og:title" content="Six-machine lights-out CNC cell — Nikolas Neathery">
+<meta property="og:description" content="One FANUC robot on a rail keeps six Heidenhain CNC mills, a parts carousel and a wash station running without an operator. I built the interfaces, I/O and safety systems that make it work as one cell.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../images/cnc-cell-card.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315171c'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='%23e8590c' text-anchor='middle'%3ENN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Nikolas Neathery<span>.</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+      <a class="btn" href="../files/Nikolas_Neathery_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="crumb"><a href="../index.html#work">← All work</a></div>
+    <div class="p-head">
+      <div class="eyebrow">Flexxbotics · Customer deployment · 2026</div>
+      <h1>Six-machine lights-out CNC cell</h1>
+      <p class="sub">One FANUC robot on a rail keeps six Heidenhain CNC mills, a parts carousel and a wash station running without an operator. I built the interfaces, I/O and safety systems that make it work as one cell.</p>
+    </div>
+    <dl class="meta"><div><dt>Context</dt><dd>Flexxbotics customer deployment</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>My role</dt><dd>Interfaces, I/O, pneumatics, safety</dd></div><div><dt>Equipment</dt><dd>FANUC robot, 6× Heidenhain CNC, carousel, wash</dd></div></dl>
+    <figure class="p-media"><div class="frame"><img src="../images/cnc-cell-layout.webp" alt="Schematic of the cell: a FANUC robot on an X-Y rail between two rows of three CNC mills, with a wash station, parts carousel, operator station and ingress door"></div><figcaption><b>FIG. 01</b> — Cell layout, simplified. The customer isn't named and no shop photos are shown.</figcaption></figure>
+    <div class="p-body">
+      <nav class="toc" aria-label="On this page"><a href="#overview">Overview</a><a href="#integration">Integration</a><a href="#safety">Safety</a></nav>
+      <article class="prose">
+<h2 id="overview">Overview</h2>
+<p>Six machines, one robot, no downtime to spare. A single FANUC robot on an X-Y rail tends six Heidenhain CNC mills, a servo-driven parts carousel and a wash station. It loads raw parts, swaps them as each cycle ends, and washes the finished parts, all without an operator stepping in.</p>
+<p>To keep six spindles fed, the robot's controller runs a three-level priority queue: operator requests first, then machines waiting to be loaded, then work done ahead of time, like staging the next raw part while the spindles are still cutting.</p>
+<div class="kpis">
+  <div class="kpi"><b>6</b><span>CNC mills tended by one robot</span></div>
+  <div class="kpi"><b>2</b><span>Heidenhain control generations (TNC 530 &amp; 640)</span></div>
+  <div class="kpi"><b>2</b><span>machine networks: Wago I/O and Profinet</span></div>
+  <div class="kpi"><b>3</b><span>priority levels in the robot's scheduler</span></div>
+</div>
+
+<h2 id="integration">Integration</h2>
+<p>I owned the layer that turned very different equipment into one safe, coordinated system.</p>
+<ul>
+  <li><strong>Robot-to-CNC drivers</strong> for two generations of Heidenhain control (TNC 530 and 640), which report over both Wago I/O and Profinet.</li>
+  <li><strong>Robot-to-carousel logic</strong> so the robot can request a specific index on demand and have the right part waiting when it arrives.</li>
+  <li><strong>Wago I/O and pneumatics</strong>, designed and wired to each machine and chuck.</li>
+  <li><strong>Operator station workflow</strong> for loading and unloading pallets into the cell.</li>
+</ul>
+
+<h2 id="safety">Safety</h2>
+<p>I also handled safety: the safety PLC logic for every e-stop, the FANUC robot safety integration, and the logic for both access doors.</p>
+<p>Each door has a request-to-enter button, but they work differently:</p>
+<ul>
+  <li><strong>Ingress door:</strong> full entry into the cell.</li>
+  <li><strong>Operator station:</strong> only pauses the cell while the station flips to expose the chuck to the operator. After the operator loads or unloads parts and finishes the torque workflow, the station flips back and presents the pallet to the robot.</li>
+</ul>
+<ul class="stack-list"><li>FANUC</li><li>Heidenhain TNC 530 / 640</li><li>Safety PLC</li><li>Wago I/O</li><li>Profinet</li><li>Pneumatics</li></ul>
+</article>
+    </div>
+    <div class="next"><a href="mqp.html"><div><span class="mono">Next project</span><b>Autonomous CNC alarm resolution</b></div><span class="arrow">→</span></a></div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap mono">
+    <span>© 2026 Nikolas Neathery</span>
+    <span><a href="mailto:nikoneathery@gmail.com">Email</a> · <a href="tel:+16037157744">(603) 715-7744</a> · <a href="https://www.linkedin.com/in/niko-neathery-05b40a1b7/" target="_blank" rel="noopener">LinkedIn</a></span>
+  </div>
+</footer>
+</body>
+</html>
