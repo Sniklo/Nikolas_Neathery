@@ -8,7 +8,7 @@
 <meta property="og:title" content="Orizon Aerostructures: closed-loop monitoring for MODIG cells — Nikolas Neathery">
 <meta property="og:description" content="I led the Flexxbotics deployment at Orizon Aerostructures, a maker of large aerospace structural components, and developed the initial monitoring logic for its MODIG machining cells.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="../images/orizon-card.webp">
+<meta property="og:image" content="../images/orizon-card-v2.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315171c'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='%23e8590c' text-anchor='middle'%3ENN%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
@@ -38,7 +38,7 @@
     <dl class="meta"><div><dt>Context</dt><dd>Flexxbotics deployment at Orizon Aerostructures</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>My role</dt><dd>Deployment and development lead</dd></div><div><dt>Next</dt><dd>Expansion across the facility and to other Orizon sites in 2027</dd></div></dl>
     <figure class="p-media"><div class="frame"><img src="../images/orizon-flow.webp" alt="Monitoring flow: loads captured on 11 servo axes of a MODIG cell, tagged with operation, tool and part, then used for optimization monitoring, part count, cycle time, and text alerts to operators"></div><figcaption><b>FIG. 01</b> — How the monitoring works: capture loads, add context, act. Illustrative data.</figcaption></figure>
     <div class="p-body">
-      <nav class="toc" aria-label="On this page"><a href="#overview">Overview</a><a href="#monitoring">Monitoring logic</a><a href="#next">What's next</a><a href="#press">In the press</a></nav>
+      <nav class="toc" aria-label="On this page"><a href="#overview">Overview</a><a href="#monitoring">Monitoring logic</a><a href="#software">In the software</a><a href="#next">What's next</a><a href="#press">In the press</a></nav>
       <article class="prose">
 <h2 id="overview">Overview</h2>
 <p>Orizon Aerostructures manufactures some of the largest, most complex structural components for the commercial aerospace, defense and space markets. I led the deployment and development of the Flexxbotics platform there, starting with its MODIG machining cells.</p>
@@ -57,6 +57,12 @@
   <li><strong>Cycle time tracking</strong> for each part.</li>
   <li><strong>Text alerts to operators</strong> when a machine shows misalignment or goes down on an alarm.</li>
 </ul>
+
+<h2 id="software">In the software</h2>
+<p>Screenshots from the Flexxbotics platform, with part and order numbers blurred.</p>
+<figure><img src="../images/orizon-toolload.webp" alt="Chart of average Z-axis tool load for one tool across samples, with spec limits, control limits, and flags for tool replacements and new orders" loading="lazy"><figcaption>Average Z-axis load for a single tool, sample by sample, against spec and control limits. Flags mark tool replacements and new orders.</figcaption></figure>
+<figure><img src="../images/orizon-gantry.webp" alt="Trend of gantry imbalance on one machine, with one sample crossing the lower spec limit before a tool change" loading="lazy"><figcaption>A gantry imbalance trend that crossed its limit and triggered an alert: the kind of misalignment the system flags to operators.</figcaption></figure>
+<figure><a href="../images/orizon-dashboard.webp" target="_blank" rel="noopener"><img src="../images/orizon-dashboard.webp" alt="Flexxbotics work cell dashboard showing each machine's status, orders, parts, rates and utilization" loading="lazy"></a><figcaption>The work cell dashboard: status, orders, rates, part counts and utilization for each cell. Click to open full size.</figcaption></figure>
 
 <h2 id="next">What's next</h2>
 <p>I'm leading the expansion of the deployment to other parts of the facility and to other Orizon facilities in 2027.</p>
