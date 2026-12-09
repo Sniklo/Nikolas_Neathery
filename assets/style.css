@@ -258,3 +258,4 @@ section.block { padding: 88px 0 0; }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+.gallery.phones img { aspect-ratio: 9 / 19.5; object-fit: cover; object-position: top; border-radius: 14px; }
